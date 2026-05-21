@@ -10,18 +10,8 @@ from src.extraction import WordParser
 from src.types import DocumentMetadata, ParsedDocument
 
 
-SAMPLES_DIR = Path(__file__).resolve().parent.parent / "data" / "test_samples"
-
-
-def _require_sample(name: str) -> Path:
-    path = SAMPLES_DIR / name
-    if not path.exists():
-        pytest.skip(f"place rag/data/test_samples/{name} on disk to run this test")
-    return path
-
-
-def test_parses_simple_document() -> None:
-    sample = _require_sample("simple.docx")
+def test_parses_simple_document(samples_dir: Path) -> None:
+    sample = samples_dir / "simple.docx"
     result = WordParser(functional_area="finance").parse(sample)
     assert isinstance(result, ParsedDocument)
     assert isinstance(result.metadata, DocumentMetadata)
@@ -31,8 +21,8 @@ def test_parses_simple_document() -> None:
     assert isinstance(result.metadata.last_modified, datetime)
 
 
-def test_parses_document_with_table() -> None:
-    sample = _require_sample("with_table.docx")
+def test_parses_document_with_table(samples_dir: Path) -> None:
+    sample = samples_dir / "with_table.docx"
     result = WordParser(functional_area="finance").parse(sample)
     lines = result.markdown_content.splitlines()
     has_pipe_row = any(line.startswith("|") and line.endswith("|") for line in lines)
@@ -41,15 +31,15 @@ def test_parses_document_with_table() -> None:
     assert has_header_separator, "expected a Markdown table header separator"
 
 
-def test_parses_document_with_list() -> None:
-    sample = _require_sample("with_list.docx")
+def test_parses_document_with_list(samples_dir: Path) -> None:
+    sample = samples_dir / "with_list.docx"
     result = WordParser(functional_area="finance").parse(sample)
     lines = result.markdown_content.splitlines()
     assert any(line.startswith("- ") for line in lines), "expected at least one Markdown list item"
 
 
-def test_parses_document_with_headings() -> None:
-    sample = _require_sample("with_headings.docx")
+def test_parses_document_with_headings(samples_dir: Path) -> None:
+    sample = samples_dir / "with_headings.docx"
     result = WordParser(functional_area="finance").parse(sample)
     lines = result.markdown_content.splitlines()
     assert any(line.startswith("# ") or line.startswith("## ") for line in lines), (
@@ -57,8 +47,8 @@ def test_parses_document_with_headings() -> None:
     )
 
 
-def test_document_id_is_deterministic() -> None:
-    sample = _require_sample("simple.docx")
+def test_document_id_is_deterministic(samples_dir: Path) -> None:
+    sample = samples_dir / "simple.docx"
     parser = WordParser(functional_area="finance")
     expected = hashlib.sha256(str(sample).encode("utf-8")).hexdigest()[:16]
     first = parser.parse(sample)

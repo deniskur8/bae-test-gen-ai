@@ -8,25 +8,25 @@ See `../PROJECT_CONTEXT.md` for the full architecture and constraints. See `CONT
 
 Requires Python 3.12.
 
-```cmd
+```bash
 cd rag
-python -m venv .venv
-.venv\Scripts\activate
-pip install -e .[dev]
-copy .env.example .env
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+cp .env.example .env                # Windows: copy .env.example .env
 ```
 
 Then edit `.env` and set `LLM_API_KEY`. `.env` is gitignored.
 
 The `pip install` step requires network access to package files. On a restricted network, install from a pre-built wheelhouse instead:
 
-```cmd
-pip install --no-index --find-links <wheelhouse_dir> -e .[dev]
+```bash
+pip install --no-index --find-links <wheelhouse_dir> -e ".[dev]"
 ```
 
 ## Run
 
-```cmd
+```bash
 python -m uvicorn src.server.app:app --reload
 ```
 
@@ -34,13 +34,13 @@ The server entry point is not yet implemented.
 
 ## Test
 
-```cmd
+```bash
 python -m pytest
 ```
 
 ## Lint and format
 
-```cmd
+```bash
 python -m ruff check
 python -m ruff format
 ```

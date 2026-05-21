@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.DS_Store
+
+# Local environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Local helper scripts that contain personal credentials
+push-api.ps1
+.push-progress.json
+
+# Personal working notes
+migration-notes.txt
+electra-integration.md
+
+# Editor
+.vscode/
+.idea/
+
+# rag layer
+rag/data/
+rag/.env
+rag/.env.local
+rag/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/

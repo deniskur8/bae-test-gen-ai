@@ -1,0 +1,125 @@
+Test Gen - Full Dependency Review
+==================================
+
+Project:      bae-test-gen
+Stack:        TypeScript / React (web UI), no Python
+Prepared by:  Denis Kursevicius
+Date:         1 May 2026
+
+
+OVERVIEW
+--------
+This project is a single-page React app. It generates ERPTM test cases
+from an ECR description by calling a chat-completions LLM endpoint
+hosted on the BAE network. The Vite dev server proxies requests to the
+LLM and to Jira so that no API keys or PATs reach the browser.
+
+There is no Python in this codebase. There is no local model. All LLM
+calls go to a single internally-hosted endpoint (Electra) reachable
+only from the BAE network. Nothing in this project calls out to the
+public internet.
+
+
+=========================================================================
+LLM ENDPOINT
+=========================================================================
+
+Service:      Electra (BAE-internal LLM service)
+Host:         chat.ai.electra.lan (internal only)
+Default model: openai/gpt-oss-120b (open-weight, Apache-2.0)
+API:          OpenAI-compatible chat-completions, bearer auth
+Approval:     Already approved internally (BAE-hosted service).
+
+The model identifier and base URL are configured via environment
+variables (LLM_BASE_URL, LLM_API_KEY, LLM_MODEL) and not hardcoded.
+
+
+=========================================================================
+WEB FRONT END (TypeScript / React)
+=========================================================================
+
+This is a client-side single page app that displays the generated
+test cases. Built with Vite, styled with Tailwind CSS.
+
+
+RUNTIME DEPENDENCIES (ship in the final build)
+-----------------------------------------------
+
+Package                         Version    Licence      Approval Risk
+-------                         -------    -------      -------------
+react                           19.2.0     MIT          Low
+react-dom                       19.2.0     MIT          Low
+tailwindcss                     4.2.1      MIT          Low
+@tailwindcss/vite               4.2.1      MIT          Low
+@radix-ui/react-collapsible     1.1.12     MIT          Low
+@radix-ui/react-dialog          1.1.15     MIT          Low
+@radix-ui/react-scroll-area     1.2.10     MIT          Low
+@radix-ui/react-select          2.2.6      MIT          Low
+@radix-ui/react-separator       1.1.8      MIT          Low
+@radix-ui/react-slot            1.2.4      MIT          Low
+@radix-ui/react-tooltip         1.2.8      MIT          Low
+@dnd-kit/core                   6.3.1      MIT          Low
+@dnd-kit/sortable               10.0.0     MIT          Low
+@dnd-kit/utilities              3.2.2      MIT          Low
+lucide-react                    0.577.0    ISC          Low
+sonner                          2.0.7      MIT          Low
+class-variance-authority        0.7.1      Apache-2.0   Low
+clsx                            2.1.1      MIT          Low
+tailwind-merge                  3.5.0      MIT          Low
+
+
+DEVELOPMENT DEPENDENCIES (build/lint tooling only - not deployed)
+-----------------------------------------------------------------
+
+Package                         Version    Licence      Approval Risk
+-------                         -------    -------      -------------
+typescript                      5.9.3      Apache-2.0   Low
+vite                            7.3.1      MIT          Low
+@vitejs/plugin-react            5.1.1      MIT          Low
+eslint                          9.39.1     MIT          Low
+@eslint/js                      9.39.1     MIT          Low
+eslint-plugin-react-hooks       7.0.1      MIT          Low
+eslint-plugin-react-refresh     0.4.24     MIT          Low
+typescript-eslint               8.48.0     MIT          Low
+globals                         16.5.0     MIT          Low
+@types/node                     25.4.0     MIT          Low
+@types/react                    19.2.7     MIT          Low
+@types/react-dom                19.2.3     MIT          Low
+
+
+=========================================================================
+LICENCE SUMMARY
+=========================================================================
+
+MIT:          most packages    Permissive, no restrictions on use.
+Apache-2.0:   4 items          Permissive, includes patent grant clause.
+                               (typescript, class-variance-authority,
+                                gpt-oss model, eslint plugin)
+ISC:          1 package        Functionally identical to MIT.
+                               (lucide-react)
+
+
+=========================================================================
+THINGS WORTH FLAGGING
+=========================================================================
+
+1. The LLM endpoint is BAE-internal (Electra). No traffic leaves the
+   BAE network. The API key is read from a local .env file that is
+   gitignored.
+
+2. All software licences are permissive (MIT / Apache-2.0 / ISC). None
+   are copyleft, so there is no obligation to open-source our own code.
+
+3. Apache-2.0 items (TypeScript, class-variance-authority, gpt-oss
+   model) — if we already have blanket approval for Apache-2.0 these
+   should be straightforward.
+
+4. Dev dependencies are build-time only and never touch end-user
+   machines or production environments.
+
+5. React (Meta), TypeScript (Microsoft), and Tailwind CSS are all
+   industry-standard frameworks widely used across defence and
+   government projects.
+
+
+Let me know if you need more detail on any specific package.

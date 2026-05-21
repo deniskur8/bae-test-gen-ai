@@ -24,7 +24,6 @@ The repo is a monorepo with two top-level parts that are separate processes.
 ```
 web/    - existing frontend tool (React, TypeScript, Vite). Do not modify until the rag layer is functional.
 rag/    - the retrieval layer (Python). A FastAPI service plus CLI ingestion scripts.
-docs/   - architecture and setup documentation.
 ```
 
 The `web` frontend talks to the `rag` service over HTTP, the same way it already proxies to the LLM API.
@@ -68,4 +67,4 @@ Do not build these unless specifically asked: reranking, automated scheduled re-
 
 ## Current state
 
-The `web` layer is functional and in use. The `rag` layer is being built. When in doubt about scope or approach for the rag layer, check `docs/` or ask, do not assume.
+The `web` layer is functional and in use. The `rag` layer is being built. When in doubt about scope or approach for the rag layer, check `rag/CONTRIBUTING.md` or ask, do not assume.
